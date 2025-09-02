@@ -16,7 +16,7 @@ mongoose.connect(process.env.MONGO_URI)
 .catch((error)=>console.log(`Error Occured ${error}`));
 
 
-const PORT = 6000;
+const PORT = process.env.PORT || 6000;
 
 app.use(bodyParser.json())
 app.use('/vendor', vendorRoutes)
@@ -28,6 +28,6 @@ app.listen(PORT, ()=> {
     console.log(`server running in ${PORT}`)
 })
 
-app.use('/home', (req, res)=> {
+app.use('/', (req, res)=> {
     res.send("welcome")
 })
